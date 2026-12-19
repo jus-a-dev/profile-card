@@ -1,6 +1,8 @@
 # create-dev-profile-card
 
-**Live demo: https://jus-a-dev.github.io/profile-card/**
+[![npm](https://img.shields.io/npm/v/create-dev-profile-card)](https://www.npmjs.com/package/create-dev-profile-card)
+
+**Live demo: https://jus-a-dev.github.io/profile-card/** · **npm: https://www.npmjs.com/package/create-dev-profile-card**
 
 Generate a responsive developer profile card: one `index.html` with light/dark mode and a "skill proof" panel. It has no dependencies, needs no build step and makes no external requests, so you can host it on GitHub Pages as is.
 
