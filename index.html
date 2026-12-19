@@ -6,6 +6,7 @@
   <title>Dev Nirwal · AI / LLM Engineer</title>
   <meta name="description" content="Profile card for Dev Nirwal, AI / LLM Engineer." />
   <meta name="color-scheme" content="light dark" />
+  <!-- Built with create-dev-profile-card. Edit profile.json and regenerate rather than editing this file. -->
 
   <!-- Apply the saved (or system) theme before first paint, so the page never flashes the wrong colours. -->
   <script>
@@ -178,6 +179,9 @@
     }
     .skill:hover { background: var(--chip-hover); transform: translateY(-1px); }
     .skill[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .skill.static { cursor: default; }
+    .skill.static:hover { background: var(--chip); transform: none; }
+    .skill.static .dot { background: var(--muted); opacity: 0.45; }
     .skill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); }
 
     /* ---------- Evidence panel (the extra feature) ---------- */
@@ -199,7 +203,7 @@
     .evidence-box .stack { margin: 2px 0 10px; font-size: 12.5px; color: var(--muted); }
     .evidence-box p { margin: 0 0 12px; font-size: 14px; }
     .stat { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; }
-    .stat strong { font-size: 26px; letter-spacing: -0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .stat strong { white-space: nowrap; flex-shrink: 0; font-size: 26px; letter-spacing: -0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
     .stat span { font-size: 13px; color: var(--muted); }
     .evidence-box a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
     .evidence-box a:hover { text-decoration: underline; }
@@ -289,9 +293,9 @@
         Technical skills <span>Tap a skill to see the proof</span>
       </div>
       <ul class="skills" aria-labelledby="skillsLabel">
-        <li><button class="skill" type="button" data-skill="rag" aria-expanded="false" aria-controls="evidence"><span class="dot" aria-hidden="true"></span>LLM Apps &amp; RAG</button></li>
-        <li><button class="skill" type="button" data-skill="gpu" aria-expanded="false" aria-controls="evidence"><span class="dot" aria-hidden="true"></span>Kubernetes GPU Infra</button></li>
-        <li><button class="skill" type="button" data-skill="rl" aria-expanded="false" aria-controls="evidence"><span class="dot" aria-hidden="true"></span>PyTorch &amp; RL</button></li>
+        <li><button class="skill" type="button" data-skill="0" aria-expanded="false" aria-controls="evidence"><span class="dot" aria-hidden="true"></span>LLM Apps &amp; RAG</button></li>
+        <li><button class="skill" type="button" data-skill="1" aria-expanded="false" aria-controls="evidence"><span class="dot" aria-hidden="true"></span>Kubernetes GPU Infra</button></li>
+        <li><button class="skill" type="button" data-skill="2" aria-expanded="false" aria-controls="evidence"><span class="dot" aria-hidden="true"></span>PyTorch &amp; RL</button></li>
       </ul>
 
       <div class="evidence" id="evidence" role="region" aria-live="polite" aria-label="Project behind the selected skill">
@@ -315,38 +319,19 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script type="application/json" id="profile-data">{"link":{"url":"https://github.com/jus-a-dev","label":"GitHub"},"proofs":{"0":{"project":"rag-retrieval-reranker-explorer","stack":"Django REST · React · sentence-transformers · Llama-3.1-8B (Groq)","text":"A retrieve-then-rerank explorer. An LLM reranker returns strictly validated JSON and moved the correct chunk past a lexically similar distractor, a case where cosine similarity alone got it wrong.","stat":{"prefix":"rank ","from":2,"to":1,"decimals":0,"suffix":"","label":"correct chunk, cosine → LLM rerank"},"url":"https://github.com/jus-a-dev/rag-retrieval-reranker-explorer","note":""},"1":{"project":"GPU-Cloud","stack":"TypeScript · Fastify · React · k3s · HAMi · Cloudflare Tunnel","text":"A self-hosted GPU notebook platform. It turns a config (GPU memory, GPU core %, CPU, RAM) into a JupyterLab Pod, Service and volume through the Kubernetes API, with fractional GPU sharing and one hostname for every notebook.","stat":{"prefix":"","from":1,"to":1,"decimals":0,"suffix":" URL","label":"for every notebook, via a built-in HTTP + WebSocket proxy"},"url":"https://github.com/jus-a-dev/GPU-Cloud","note":""},"2":{"project":"ptcg-ai-battle-challenge","stack":"PyTorch · PPO self-play · KL + DAgger distillation · NumPy inference","text":"Game-playing agents for a Kaggle competition: a 3.33M-parameter transformer distilled from a PPO agent, served in pure NumPy at under 20 ms per decision. I found a silent harness bug that made the neural agents play a fallback move.","stat":{"prefix":"","from":11,"to":730.9,"decimals":1,"suffix":"","label":"ladder score after the fix (was 11.0)"},"url":"","note":"Private repo: walkthrough available on request."}}}</script>
   <script>
-    /* ---------- Data: each skill is backed by a real project ---------- */
-    const EVIDENCE = {
-      rag: {
-        project: "rag-retrieval-reranker-explorer",
-        stack: "Django REST · React · sentence-transformers · Llama-3.1-8B (Groq)",
-        text: "A retrieve-then-rerank explorer. An LLM reranker returns strictly validated JSON and moved the correct chunk past a lexically similar distractor, a case where cosine similarity alone got it wrong.",
-        stat: { from: 2, to: 1, decimals: 0, prefix: "rank ", label: "correct chunk, cosine → LLM rerank" },
-        url: "https://github.com/jus-a-dev/rag-retrieval-reranker-explorer"
-      },
-      gpu: {
-        project: "GPU-Cloud",
-        stack: "TypeScript · Fastify · React · k3s · HAMi · Cloudflare Tunnel",
-        text: "A self-hosted GPU notebook platform. It turns a config (GPU memory, GPU core %, CPU, RAM) into a JupyterLab Pod, Service and volume through the Kubernetes API, with fractional GPU sharing and one hostname for every notebook.",
-        stat: { text: "1 URL", label: "for every notebook, via a built-in HTTP + WebSocket proxy" },
-        url: "https://github.com/jus-a-dev/GPU-Cloud"
-      },
-      rl: {
-        project: "ptcg-ai-battle-challenge",
-        stack: "PyTorch · PPO self-play · KL + DAgger distillation · NumPy inference",
-        text: "Game-playing agents for a Kaggle competition: a 3.33M-parameter transformer distilled from a PPO agent, served in pure NumPy at under 20 ms per decision. I found a silent harness bug that made the neural agents play a fallback move.",
-        stat: { from: 11.0, to: 730.9, decimals: 1, prefix: "", label: "ladder score after the fix (was 11.0)" },
-        url: null
-      }
-    };
+    /* Skill proofs and the link come from the JSON block above, which the generator fills from profile.json. */
+    const DATA = JSON.parse(document.getElementById("profile-data").textContent);
+    const PROOFS = DATA.proofs;
+    const PROOF_KEYS = Object.keys(PROOFS);
 
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     const themeLabel = document.getElementById("themeLabel");
     const evidence = document.getElementById("evidence");
     const evidenceBox = document.getElementById("evidenceBox");
-    const skillButtons = [...document.querySelectorAll(".skill")];
+    const skillButtons = [...document.querySelectorAll("button.skill")];
     const toast = document.getElementById("toast");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -371,72 +356,67 @@
       if (!saved) applyTheme(e.matches ? "dark" : "light", false);
     });
 
-    /* ---------- Skill → evidence panel ---------- */
+    /* ---------- Skill → proof panel ---------- */
     let openSkill = null;
     let countFrame = null;
 
-    function countUp(el, { from, to, decimals, prefix }) {
+    function countUp(el, s) {
       cancelAnimationFrame(countFrame);
-      const fmt = (v) => prefix + v.toFixed(decimals);
-      if (reduceMotion) { el.textContent = fmt(to); return; }
+      const fmt = (v) => s.prefix + v.toFixed(s.decimals) + s.suffix;
+      if (reduceMotion) { el.textContent = fmt(s.to); return; }
       const start = performance.now(), duration = 900;
       const step = (now) => {
         const t = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = fmt(from + (to - from) * eased);
+        el.textContent = fmt(s.from + (s.to - s.from) * eased);
         if (t < 1) countFrame = requestAnimationFrame(step);
       };
       countFrame = requestAnimationFrame(step);
     }
 
-    function renderEvidence(key) {
-      const d = EVIDENCE[key];
-      evidenceBox.replaceChildren();
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
 
-      const h = document.createElement("h2");
-      h.textContent = d.project;
-      const stack = document.createElement("div");
-      stack.className = "stack";
-      stack.textContent = d.stack;
-      const p = document.createElement("p");
-      p.textContent = d.text;
+    function renderProof(key) {
+      const d = PROOFS[key];
+      evidenceBox.replaceChildren(el("h2", "", d.project));
+      if (d.stack) evidenceBox.append(el("div", "stack", d.stack));
+      evidenceBox.append(el("p", "", d.text));
 
-      const stat = document.createElement("div");
-      stat.className = "stat";
-      const num = document.createElement("strong");
-      const lbl = document.createElement("span");
-      lbl.textContent = d.stat.label;
-      stat.append(num, lbl);
-
-      evidenceBox.append(h, stack, p, stat);
-
-      if (d.url) {
-        const a = document.createElement("a");
-        a.href = d.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-        a.textContent = "View the code →";
-        evidenceBox.append(a);
-      } else {
-        const note = document.createElement("span");
-        note.className = "private-note";
-        note.textContent = "Private repo: walkthrough available on request.";
-        evidenceBox.append(note);
+      if (d.stat) {
+        const stat = el("div", "stat");
+        const num = el("strong");
+        stat.append(num);
+        if (d.stat.label) stat.append(el("span", "", d.stat.label));
+        evidenceBox.append(stat);
+        if (d.stat.text !== undefined) num.textContent = d.stat.text;
+        else countUp(num, d.stat);
       }
 
-      if (d.stat.text) num.textContent = d.stat.text;
-      else countUp(num, d.stat);
+      if (d.url) {
+        const a = el("a", "", "View the project →");
+        a.href = d.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+        evidenceBox.append(a);
+      }
+      if (d.note) evidenceBox.append(el("span", "private-note", d.note));
     }
 
     function selectSkill(key) {
+      if (!(key in PROOFS)) return;
       const closing = openSkill === key;
       openSkill = closing ? null : key;
       skillButtons.forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.skill === openSkill)));
       if (closing) { evidence.classList.remove("open"); return; }
-      renderEvidence(key);
+      renderProof(key);
       evidence.classList.add("open");
     }
     skillButtons.forEach((b) => b.addEventListener("click", () => selectSkill(b.dataset.skill)));
 
-    /* ---------- Copy profile link ---------- */
+    /* ---------- Copy link ---------- */
     let toastTimer;
     function showToast(msg) {
       toast.textContent = msg;
@@ -445,7 +425,7 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
     }
     async function copyLink() {
-      const link = "https://github.com/jus-a-dev";
+      const link = DATA.link.url;
       try {
         await navigator.clipboard.writeText(link);
       } catch (e) {
@@ -457,17 +437,18 @@
         ta.remove();
         if (!ok) { showToast("Couldn't copy. Link: " + link); return; }
       }
-      showToast("Profile link copied ✓");
+      showToast("Link copied ✓");
     }
-    document.getElementById("copyBtn").addEventListener("click", copyLink);
+    const copyBtn = document.getElementById("copyBtn");
+    if (copyBtn) copyBtn.addEventListener("click", copyLink);
 
     /* ---------- Keyboard shortcuts ---------- */
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       const k = e.key.toLowerCase();
       if (k === "t") toggleTheme();
-      else if (k === "1" || k === "2" || k === "3") selectSkill(["rag", "gpu", "rl"][Number(k) - 1]);
-      else if (k === "escape" && openSkill) selectSkill(openSkill);
+      else if (/^[1-9]$/.test(k) && PROOF_KEYS[Number(k) - 1] !== undefined) selectSkill(PROOF_KEYS[Number(k) - 1]);
+      else if (k === "escape" && openSkill !== null) selectSkill(openSkill);
     });
   </script>
 </body>

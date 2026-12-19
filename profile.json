@@ -1,0 +1,39 @@
+{
+  "name": "Dev Nirwal",
+  "role": "AI / LLM Engineer",
+  "meta": "Newton School · M.Sc. ML research (4 papers)",
+  "bio": "I build LLM apps, the GPU infrastructure they run on, and agents that learn by playing.",
+  "link": { "url": "https://github.com/jus-a-dev", "label": "GitHub" },
+  "skills": [
+    {
+      "name": "LLM Apps & RAG",
+      "proof": {
+        "project": "rag-retrieval-reranker-explorer",
+        "stack": "Django REST · React · sentence-transformers · Llama-3.1-8B (Groq)",
+        "text": "A retrieve-then-rerank explorer. An LLM reranker returns strictly validated JSON and moved the correct chunk past a lexically similar distractor, a case where cosine similarity alone got it wrong.",
+        "stat": { "value": "rank 1", "from": 2, "label": "correct chunk, cosine → LLM rerank" },
+        "url": "https://github.com/jus-a-dev/rag-retrieval-reranker-explorer"
+      }
+    },
+    {
+      "name": "Kubernetes GPU Infra",
+      "proof": {
+        "project": "GPU-Cloud",
+        "stack": "TypeScript · Fastify · React · k3s · HAMi · Cloudflare Tunnel",
+        "text": "A self-hosted GPU notebook platform. It turns a config (GPU memory, GPU core %, CPU, RAM) into a JupyterLab Pod, Service and volume through the Kubernetes API, with fractional GPU sharing and one hostname for every notebook.",
+        "stat": { "value": "1 URL", "from": 1, "label": "for every notebook, via a built-in HTTP + WebSocket proxy" },
+        "url": "https://github.com/jus-a-dev/GPU-Cloud"
+      }
+    },
+    {
+      "name": "PyTorch & RL",
+      "proof": {
+        "project": "ptcg-ai-battle-challenge",
+        "stack": "PyTorch · PPO self-play · KL + DAgger distillation · NumPy inference",
+        "text": "Game-playing agents for a Kaggle competition: a 3.33M-parameter transformer distilled from a PPO agent, served in pure NumPy at under 20 ms per decision. I found a silent harness bug that made the neural agents play a fallback move.",
+        "stat": { "value": "730.9", "from": 11.0, "label": "ladder score after the fix (was 11.0)" },
+        "note": "Private repo: walkthrough available on request."
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "create-dev-profile-card",
+  "version": "1.0.0",
+  "description": "Generate a responsive developer profile card page with light/dark mode and a skill-proof panel. One index.html, zero dependencies.",
+  "keywords": [
+    "profile-card",
+    "portfolio",
+    "developer",
+    "dark-mode",
+    "template",
+    "github-pages",
+    "create",
+    "scaffold"
+  ],
+  "homepage": "https://jus-a-dev.github.io/profile-card/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jus-a-dev/profile-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jus-a-dev/profile-card/issues"
+  },
+  "license": "MIT",
+  "author": "Dev Nirwal (https://github.com/jus-a-dev)",
+  "bin": {
+    "create-dev-profile-card": "bin/create-dev-profile-card.js"
+  },
+  "main": "lib/render.js",
+  "files": [
+    "bin/",
+    "lib/",
+    "template/"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "build:demo": "node bin/create-dev-profile-card.js . --config profile.json --force",
+    "test": "node --test",
+    "test:browser": "npm run build:demo && python3 tests/test_card.py"
+  }
+}
