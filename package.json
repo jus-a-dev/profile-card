@@ -1,6 +1,6 @@
 {
   "name": "create-dev-profile-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Generate a responsive developer profile card page with light/dark mode and a skill-proof panel. One index.html, zero dependencies.",
   "keywords": [
     "profile-card",
